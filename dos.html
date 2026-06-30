@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dos</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex flex-col min-h-screen bg-[url('images/fon2.jpg')] bg-cover bg-center bg-no-repeat overflow-x-hidden">
+    
+<!-- Шапка сайта -->
+<header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+  <!-- Главная -->
+  <a href="index.html" class="text-xl font-bold bg-rose-700 text-white px-5 py-2.5 rounded-full hover:bg-transparent hover:text-pink-600 border border-transparent hover:border-pink-600 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm">
+    Главная
+  </a>
+  
+  <!-- Навигация -->
+  <nav class="flex space-x-4">
+    <a href="dos.html" class="font-medium bg-rose-700 text-white px-5 py-2.5 rounded-full hover:bg-transparent hover:text-pink-600 border border-transparent hover:border-pink-600 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm">
+      Наши достижения
+    </a>
+    <a href="albom.html" class="font-medium bg-rose-700 text-white px-5 py-2.5 rounded-full hover:bg-transparent hover:text-pink-600 border border-transparent hover:border-pink-600 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm">
+      Альбомчик
+    </a>
+    <a href="you.html" class="font-medium bg-rose-700 text-white px-5 py-2.5 rounded-full hover:bg-transparent hover:text-pink-600 border border-transparent hover:border-pink-600 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm">
+      Ты!
+    </a>
+  </nav>
+</header>
+
+<main class="flex-1 flex flex-col items-center justify-start p-4 md:p-8 pt-6 pb-12">
+  
+
+  <p class="text-slate-500 font-medium tracking-wide mb-4 text-center uppercase text-sm">
+    Наши с тобой достижения
+  </p>
+
+
+  <div class="max-w-xl w-full bg-white/70 backdrop-blur-lg border border-pink-200/50 rounded-3xl p-5 shadow-xl shadow-pink-900/10 flex flex-col space-y-4">
+    
+
+    <div class="bg-violet-600 text-white p-5 rounded-2xl shadow-md border border-violet-500/30 transform hover:scale-[1.02] transition-transform duration-300">
+      <div class="text-lg font-bold">Сколько мы знакомы:</div>
+      <div id="timer2" class="text-2xl font-mono font-black tracking-tight mt-1 text-violet-100">0d 0h 0m 0s</div>
+    </div>
+
+
+    <div class="bg-pink-500 text-white p-5 rounded-2xl shadow-md border border-pink-400/30 transform hover:scale-[1.02] transition-transform duration-300">
+      <div class="text-lg font-bold">Сколько мы встречаемся:</div>
+      <div id="timer" class="text-2xl font-mono font-black tracking-tight mt-1 text-pink-50">0d 0h 0m 0s</div>
+    </div>
+
+
+    <div class="bg-gradient-to-r from-sky-500 to-blue-600 text-white p-5 rounded-2xl shadow-md border border-sky-400/20 transform hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
+      <div class="absolute right-4 top-3 text-sky-200/20 text-4xl font-bold select-none pointer-events-none">TG</div>
+      <div class="text-lg font-bold">Сообщений в ТГ:</div>
+      <div class="text-3xl font-mono font-black tracking-tight mt-1 text-white">Более 150.000</div>
+    </div>
+
+
+    <div class="bg-zinc-950 text-white p-5 rounded-2xl shadow-lg border-b-2 border-r-2 border-cyan-400 border-t-2 border-l-2 border-pink-500 transform hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
+      <div class="absolute right-4 top-3 text-zinc-800 text-3xl font-black select-none pointer-events-none">🎵</div>
+      <div class="text-lg font-bold text-pink-400">Наш огонёк в Tik-Tok:</div>
+      <div id="timer3" class="text-2xl font-mono font-black tracking-tight mt-1 text-white">0d</div>
+    </div>
+
+  </div>
+</main>
+
+
+<script>
+
+const startDate = new Date('2025-10-05T20:00:00');  
+const startDate1 = new Date('2025-09-09T00:00:00'); 
+const startDate2 = new Date('2025-10-07T00:00:00'); 
+
+
+setInterval(() => {
+    const diff = Date.now() - startDate1;
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor(diff / 3600000) % 24;
+    const minutes = Math.floor(diff / 60000) % 60;
+    const seconds = Math.floor(diff / 1000) % 60;
+    
+    document.getElementById('timer2').textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}, 1000);
+
+
+setInterval(() => {
+    const diff = Date.now() - startDate;
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor(diff / 3600000) % 24;
+    const minutes = Math.floor(diff / 60000) % 60;
+    const seconds = Math.floor(diff / 1000) % 60;
+    
+    document.getElementById('timer').textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}, 1000);
+
+
+setInterval(() => {
+    const diff = Date.now() - startDate2;
+    const days = Math.floor(diff / 86400000);
+    
+    document.getElementById('timer3').textContent = `${days}d`;
+}, 1000);
+</script>
+
+</body>
+</html>
